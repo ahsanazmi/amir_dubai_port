@@ -6,12 +6,10 @@ import type { Category, Experience, Photo, Project, Site, SkillGroup, Social } f
 
 export const SITE: Site = {
   name: "Mohd Amir",
-  nameArabic: "محمد عامر",
   roles: ["Multimedia Producer", "Film Director", "Content Creator"],
   tagline: "I create stories through visuals, words and experiences.",
   intro:
     "From conceptualising stories and writing scripts to directing films, managing productions and creating digital content, I work across the creative process to transform ideas into meaningful visual experiences.",
-  availability: "Open to opportunities in Dubai, the UAE & across the GCC",
   email: "azmiamir742@gmail.com",
   phone: "+91-8445278818",
   whatsapp: "918445278818",

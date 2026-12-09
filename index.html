@@ -4,107 +4,91 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mohd Amir — Multimedia Producer & Film Director</title>
-  <meta name="description" content="Mohd Amir — Multimedia Producer, Film Director and Content Creator. Films, documentaries, awareness content and commercial storytelling. Open to opportunities in Dubai, the UAE and the GCC.">
-  <meta name="theme-color" content="#070a13">
+  <meta name="description" content="Mohd Amir — Multimedia Producer, Film Director and Content Creator. Films, documentaries, awareness content and commercial storytelling.">
+  <meta name="theme-color" content="#f6f4ef">
   <meta property="og:title" content="Mohd Amir — Multimedia Producer & Film Director">
   <meta property="og:description" content="Films, documentaries, awareness content and commercial storytelling.">
   <meta property="og:image" content="images/portrait.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23d4af6a'%3E%3Crect x='22' y='22' width='56' height='56'/%3E%3Crect x='22' y='22' width='56' height='56' transform='rotate(45 50 50)'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23c9a46a'%3EMA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
 </head>
 <body>
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-star"></div>
-    <p class="loader-ar">محمد عامر</p>
-  </div>
-
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" id="nav">
-    <a class="brand" href="#top" aria-label="Mohd Amir — home">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-text">Mohd <b>Amir</b></span>
-    </a>
-    <nav class="links" id="navLinks" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#contact" class="nav-cta">Let's Talk</a>
-    </nav>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
-      <span></span><span></span>
-    </button>
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Mohd Amir — home">
+        <span class="brand-mono">MA</span>
+        <span class="brand-text">Mohd Amir</span>
+      </a>
+      <nav class="links" id="navLinks" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
   </header>
 
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
-      <div class="hero-sky" aria-hidden="true">
-        <canvas id="stars"></canvas>
-        <div class="crescent"></div>
-      </div>
-
-      <div class="hero-inner wrap">
+      <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="chip reveal"><span class="dot"></span><span id="availability"></span></p>
-          <p class="hero-ar reveal" id="heroAr" lang="ar" dir="rtl"></p>
+          <p class="kicker reveal" id="heroRoles"></p>
           <h1 class="hero-name reveal" id="heroName"></h1>
-          <p class="hero-roles reveal" aria-live="polite">
-            <span class="roles-static">Professional</span>
-            <span class="roles-rotator" id="roleRotator"></span>
-          </p>
-          <blockquote class="hero-quote reveal" id="heroQuote"></blockquote>
+          <p class="hero-quote reveal" id="heroQuote"></p>
           <p class="hero-intro reveal" id="heroIntro"></p>
           <div class="hero-cta reveal">
-            <a class="btn btn-gold" href="#work">Explore My Work <span aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" id="heroWhatsapp" target="_blank" rel="noopener">WhatsApp Me</a>
+            <a class="btn btn-dark" href="#work">View Work <span aria-hidden="true">→</span></a>
+            <a class="btn btn-line" href="#contact">Get in Touch</a>
           </div>
+          <dl class="facts reveal">
+            <div><dt>Current role</dt><dd>Producer &amp; Director, ClarMinds</dd></div>
+            <div><dt>Also</dt><dd>Content Creator, TechsBeta</dd></div>
+            <div><dt>Education</dt><dd>M.A. Mass Communication, AMU</dd></div>
+          </dl>
         </div>
-
-        <div class="hero-visual reveal">
-          <div class="ornament" aria-hidden="true"></div>
-          <figure class="arch arch-hero">
-            <img id="heroPortrait" alt="Portrait of Mohd Amir" fetchpriority="high">
-          </figure>
-          <div class="float-badge badge-a">
-            <span class="badge-k">Currently</span>
-            <span class="badge-v">Producer &amp; Director · ClarMinds</span>
-          </div>
-          <div class="float-badge badge-b">
-            <span class="badge-k">Trained at</span>
-            <span class="badge-v">M.A. Mass Comm · AMU</span>
-          </div>
-        </div>
+        <figure class="hero-photo reveal">
+          <img id="heroPortrait" alt="Portrait of Mohd Amir" fetchpriority="high">
+        </figure>
       </div>
-
-      <div class="skyline" id="heroSkyline" aria-hidden="true"></div>
-      <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span></a>
     </section>
 
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+    <!-- ============ CLIENTS ============ -->
+    <section class="clients" aria-label="Organisations worked with">
+      <div class="wrap clients-inner">
+        <p>Worked with</p>
+        <ul>
+          <li>ClarMinds</li>
+          <li>TechsBeta</li>
+          <li>SEEKH Foundation</li>
+          <li>Aligarh Muslim University</li>
+        </ul>
+      </div>
+    </section>
 
     <!-- ============ ABOUT ============ -->
     <section class="section" id="about">
       <div class="wrap about-grid">
-        <div class="about-visual reveal">
-          <figure class="arch arch-tall"><img src="images/script-reading.jpg" alt="Mohd Amir reading a script" loading="lazy"></figure>
-          <figure class="arch arch-small"><img src="images/behind-camera.jpg" alt="Behind the camera on location" loading="lazy"></figure>
-          <div class="seal" aria-hidden="true"><span>Story<br>First</span></div>
-        </div>
+        <figure class="about-photo reveal">
+          <img src="images/script-reading.jpg" alt="Mohd Amir reading a script on set" loading="lazy">
+        </figure>
         <div class="about-copy">
           <header class="sec-head reveal">
-            <p class="eyebrow"><span>01</span> About <i lang="ar">نبذة عني</i></p>
-            <h2>Story first. <em>Format second.</em></h2>
+            <p class="label">About</p>
+            <h2>Story first. Format second.</h2>
           </header>
           <div class="prose reveal">
-            <p class="lead">A multimedia producer and filmmaker trained in <b>Mass Communication</b>, working across the whole production — from first idea to final cut.</p>
-            <p>My work spans multimedia production, film direction, documentary filmmaking, scriptwriting, digital content creation and creative coordination.</p>
-            <p>I enjoy working across the complete production process: developing concepts and writing scripts, planning shoots, managing production teams, handling camera and lighting setups, and coordinating post-production.</p>
+            <p class="lead">A multimedia producer and filmmaker trained in Mass Communication, working across the whole production — from first idea to final cut.</p>
+            <p>My work spans multimedia production, film direction, documentary filmmaking, scriptwriting, digital content creation and creative coordination. I enjoy working across the complete production process: developing concepts and writing scripts, planning shoots, managing production teams, handling camera and lighting setups, and coordinating post-production.</p>
             <p>Alongside filmmaking, I have experience in communications, public relations and digital marketing content. I also explore 3D digital art and AI-assisted creative workflows.</p>
           </div>
           <div class="stats reveal" id="stats"></div>
@@ -113,12 +97,14 @@
     </section>
 
     <!-- ============ WORK ============ -->
-    <section class="section section-alt" id="work">
+    <section class="section dark" id="work">
       <div class="wrap">
-        <header class="sec-head center reveal">
-          <p class="eyebrow"><span>02</span> Selected Work <i lang="ar">أعمالي</i></p>
-          <h2>Films, documentaries <em>&amp; campaigns</em></h2>
-          <p class="sec-sub">Short films, awareness documentaries and commercial storytelling, credited by role. Select any project to watch or read more.</p>
+        <header class="sec-head split reveal">
+          <div>
+            <p class="label">Selected Work</p>
+            <h2>Films, documentaries &amp; campaigns</h2>
+          </div>
+          <p class="sec-sub">Short films, awareness documentaries and commercial storytelling, credited by role. Select a project to watch or read more.</p>
         </header>
         <div class="filters reveal" id="filters" role="tablist" aria-label="Filter projects"></div>
         <div class="grid" id="grid"></div>
@@ -128,26 +114,32 @@
     <!-- ============ EXPERIENCE ============ -->
     <section class="section" id="experience">
       <div class="wrap">
-        <header class="sec-head center reveal">
-          <p class="eyebrow"><span>03</span> Experience <i lang="ar">الخبرات</i></p>
-          <h2>Credits <em>&amp; roles</em></h2>
+        <header class="sec-head split reveal">
+          <div>
+            <p class="label">Experience</p>
+            <h2>Credits &amp; roles</h2>
+          </div>
+          <p class="sec-sub">Production, direction and communications roles across media organisations, non-profits and academia.</p>
         </header>
-        <ol class="timeline" id="timeline"></ol>
+        <ol class="exp" id="timeline"></ol>
       </div>
     </section>
 
     <!-- ============ SKILLS ============ -->
-    <section class="section section-alt pattern-bg" id="skills">
+    <section class="section tint" id="skills">
       <div class="wrap">
-        <header class="sec-head center reveal">
-          <p class="eyebrow"><span>04</span> Skills &amp; Expertise <i lang="ar">المهارات</i></p>
-          <h2>The full <em>production kit</em></h2>
+        <header class="sec-head split reveal">
+          <div>
+            <p class="label">Skills &amp; Expertise</p>
+            <h2>The full production kit</h2>
+          </div>
+          <p class="sec-sub">From concept and script to camera, edit and distribution.</p>
         </header>
         <div class="skills" id="skillGrid"></div>
 
         <div class="edu reveal">
-          <div class="edu-head">
-            <p class="eyebrow"><span>05</span> Education <i lang="ar">التعليم</i></p>
+          <div>
+            <p class="label">Education</p>
             <h3>Aligarh Muslim University</h3>
           </div>
           <ul class="edu-list" id="eduList"></ul>
@@ -158,9 +150,12 @@
     <!-- ============ GALLERY ============ -->
     <section class="section" id="gallery">
       <div class="wrap">
-        <header class="sec-head center reveal">
-          <p class="eyebrow"><span>06</span> Behind the Scenes <i lang="ar">خلف الكواليس</i></p>
-          <h2>On set, <em>on location</em></h2>
+        <header class="sec-head split reveal">
+          <div>
+            <p class="label">Behind the Scenes</p>
+            <h2>On set, on location</h2>
+          </div>
+          <p class="sec-sub">Directing, shooting and coordinating productions.</p>
         </header>
         <div class="gallery" id="galleryGrid"></div>
       </div>
@@ -169,11 +164,8 @@
     <!-- ============ PHILOSOPHY ============ -->
     <section class="philosophy">
       <div class="wrap reveal">
-        <div class="phil-star" aria-hidden="true"></div>
-        <p class="eyebrow center"><span>07</span> Creative Philosophy <i lang="ar">فلسفتي</i></p>
-        <blockquote>
-          Every story deserves a perspective.<br><em>Every idea deserves a frame.</em>
-        </blockquote>
+        <p class="label">Creative Philosophy</p>
+        <blockquote>“Every story deserves a perspective. Every idea deserves a frame.”</blockquote>
         <p class="phil-sub">Whether directing a documentary, developing a campaign, producing digital content or creating visual artwork, my approach begins with understanding the story and finding the right way to communicate it.</p>
       </div>
     </section>
@@ -183,41 +175,42 @@
       <div class="wrap contact-grid">
         <div class="contact-copy">
           <header class="sec-head reveal">
-            <p class="eyebrow"><span>08</span> Contact <i lang="ar">تواصل معي</i></p>
-            <h2>Have a story to tell <em>or an idea to create?</em></h2>
-            <p class="sec-sub">I'm open to creative collaborations, filmmaking opportunities, production projects and conversations around storytelling and digital media.</p>
+            <p class="label">Contact</p>
+            <h2>Have a story to tell or an idea to create?</h2>
+            <p class="sec-sub">I'm open to creative collaborations, filmmaking projects, production work and conversations around storytelling and digital media.</p>
           </header>
           <ul class="channels reveal" id="channels"></ul>
         </div>
 
         <form class="contact-form reveal" id="contactForm" novalidate>
-          <div class="field">
-            <input id="fName" name="name" type="text" placeholder=" " autocomplete="name" required>
-            <label for="fName">Your name</label>
+          <div class="row">
+            <div class="field">
+              <label for="fName">Your name</label>
+              <input id="fName" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="fEmail">Email</label>
+              <input id="fEmail" name="email" type="email" autocomplete="email" required>
+            </div>
           </div>
           <div class="field">
-            <input id="fEmail" name="email" type="email" placeholder=" " autocomplete="email" required>
-            <label for="fEmail">Email</label>
-          </div>
-          <div class="field">
+            <label for="fType">Project type</label>
             <select id="fType" name="type">
               <option>Film or documentary</option>
               <option>Production project</option>
               <option>Commercial or campaign content</option>
               <option>Creative collaboration</option>
-              <option>Job opportunity</option>
               <option>Something else</option>
             </select>
-            <label for="fType" class="static">Project type</label>
           </div>
           <div class="field">
-            <textarea id="fMsg" name="message" rows="5" placeholder=" " required></textarea>
-            <label for="fMsg">Tell me about it</label>
+            <label for="fMsg">Message</label>
+            <textarea id="fMsg" name="message" rows="5" required></textarea>
           </div>
           <p class="form-err" id="formErr" role="alert" hidden></p>
           <div class="form-actions">
-            <button class="btn btn-gold" type="submit" data-via="email">Send via Email <span aria-hidden="true">→</span></button>
-            <button class="btn btn-ghost" type="submit" data-via="whatsapp">Send via WhatsApp</button>
+            <button class="btn btn-dark" type="submit" data-via="email">Send via Email <span aria-hidden="true">→</span></button>
+            <button class="btn btn-line" type="submit" data-via="whatsapp">Send via WhatsApp</button>
           </div>
         </form>
       </div>
@@ -225,10 +218,8 @@
   </main>
 
   <footer class="footer">
-    <div class="skyline skyline-foot" id="footSkyline" aria-hidden="true"></div>
     <div class="wrap foot-inner">
       <div>
-        <p class="foot-ar" lang="ar" dir="rtl">محمد عامر</p>
         <p class="foot-name">Mohd Amir</p>
         <p class="foot-roles">Multimedia Producer · Film Director · Content Creator</p>
       </div>

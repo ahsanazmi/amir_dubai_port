@@ -44,131 +44,17 @@ const ICONS: Record<IconName | "mail" | "phone" | "whatsapp" | "linkedin" | "ins
 const icon = (name: keyof typeof ICONS): string =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 
-/* ---------- Dubai skyline (SVG) ---------- */
-function skyline(id: string): string {
-  const H = 320;
-  // Back layer: generic towers
-  const back: [number, number, number][] = [
-    [0, 60, 180], [70, 40, 210], [120, 55, 160], [300, 45, 200], [355, 30, 230], [520, 50, 190], [580, 36, 240],
-    [630, 40, 175], [790, 44, 220], [845, 30, 185], [960, 52, 205], [1020, 26, 235], [1180, 48, 195], [1240, 38, 225],
-    [1290, 60, 170], [1360, 80, 205],
-  ];
-  const backRects = back.map(([x, w, h]) => `<rect x="${x}" y="${H - h}" width="${w}" height="${h}"/>`).join("");
-
-  const front = [
-    // Dubai Frame
-    `<path fill-rule="evenodd" d="M215 ${H}V150h80v${H - 150}h-14V164h-52v${H - 164}z"/>`,
-    // Emirates Towers
-    `<path d="M405 ${H}V150l16-38 16 38v${H - 150}zM448 ${H}V178l13-28 13 28v${H - 178}z"/>`,
-    // Burj Khalifa (stepped spire)
-    `<path d="M684 ${H}V236h7v-62h7v-58h6v-46h5V36h4l3-36 3 36h4v34h5v46h6v58h7v62h7v${H - 236}z"/>`,
-    // Museum of the Future (torus)
-    `<path fill-rule="evenodd" d="M890 ${H}v-12a50 44 0 1 1 100 0v12zM918 ${H - 30}a22 22 0 1 0 44 0a22 22 0 1 0 -44 0z"/>`,
-    // Burj Al Arab (sail)
-    `<path d="M1098 ${H}V112l-4-18 8 0 0 14c48 34 70 110 54 ${H - 108}z"/>`,
-    // Mid towers
-    `<rect x="560" y="${H - 150}" width="34" height="150"/><rect x="780" y="${H - 165}" width="36" height="165"/><rect x="1205" y="${H - 140}" width="40" height="140"/><rect x="140" y="${H - 120}" width="44" height="120"/><rect x="1320" y="${H - 115}" width="50" height="115"/>`,
-  ].join("");
-
-  // Window lights
-  let lights = "";
-  let seed = 7;
-  const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-  for (let i = 0; i < 90; i++) {
-    const [x, w, h] = back[Math.floor(rnd() * back.length)];
-    lights += `<rect x="${(x + 6 + rnd() * (w - 12)).toFixed(1)}" y="${(H - h + 10 + rnd() * (h - 20)).toFixed(1)}" width="2" height="3"/>`;
-  }
-
-  return `<svg viewBox="0 0 1440 ${H}" preserveAspectRatio="xMidYMax slice" role="presentation">
-    <defs>
-      <linearGradient id="${id}-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2440"/><stop offset="1" stop-color="#0b1020"/></linearGradient>
-      <linearGradient id="${id}-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a30"/><stop offset="1" stop-color="#070a13"/></linearGradient>
-      <linearGradient id="${id}-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4af6a" stop-opacity="0"/><stop offset=".5" stop-color="#f3d9a0"/><stop offset="1" stop-color="#d4af6a" stop-opacity="0"/></linearGradient>
-    </defs>
-    <g fill="url(#${id}-b)" opacity=".85">${backRects}</g>
-    <g fill="#f3d9a0" opacity=".35" class="sky-lights">${lights}</g>
-    <g fill="url(#${id}-f)" stroke="#d4af6a" stroke-opacity=".55" stroke-width="1">${front}</g>
-    <rect x="0" y="${H - 1.5}" width="1440" height="1.5" fill="url(#${id}-g)"/>
-  </svg>`;
-}
-
 /* ---------- hero ---------- */
 function renderHero(): void {
-  $("#availability").textContent = SITE.availability;
-  $("#heroAr").textContent = SITE.nameArabic;
+  $("#heroRoles").textContent = SITE.roles.join(" · ");
   const [first, ...rest] = SITE.name.split(" ");
-  $("#heroName").innerHTML = `${esc(first)} <span class="gold-text">${esc(rest.join(" "))}</span>`;
+  $("#heroName").innerHTML = `${esc(first)} <em>${esc(rest.join(" "))}</em>`;
   $("#heroQuote").textContent = `“${SITE.tagline}”`;
   $("#heroIntro").textContent = SITE.intro;
-  $<HTMLAnchorElement>("#heroWhatsapp").href = whatsappLink("Hi Amir, I saw your portfolio and would like to connect.");
   $<HTMLImageElement>("#heroPortrait").src = SITE.portrait;
-  $("#heroSkyline").innerHTML = skyline("hs");
-  $("#footSkyline").innerHTML = skyline("fs");
-
-  // Rotating roles
-  const rot = $("#roleRotator");
-  rot.innerHTML = SITE.roles.map((r, i) => `<span class="${i === 0 ? "on" : ""}">${esc(r)}</span>`).join("");
-  $(".roles-static").remove();
-  if (!reduceMotion) {
-    let i = 0;
-    const spans = [...rot.children] as HTMLElement[];
-    setInterval(() => {
-      spans[i].classList.remove("on");
-      spans[i].classList.add("out");
-      const prev = spans[i];
-      setTimeout(() => prev.classList.remove("out"), 700);
-      i = (i + 1) % spans.length;
-      spans[i].classList.add("on");
-    }, 2600);
-  }
 }
 
-/* ---------- starfield ---------- */
-function starfield(): void {
-  const cv = $<HTMLCanvasElement>("#stars");
-  const cx = cv.getContext("2d");
-  if (!cx) return;
-  type Star = { x: number; y: number; r: number; p: number; s: number };
-  let stars: Star[] = [];
-  const size = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    cv.width = cv.offsetWidth * dpr;
-    cv.height = cv.offsetHeight * dpr;
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round((cv.offsetWidth * cv.offsetHeight) / 9000);
-    stars = Array.from({ length: n }, () => ({
-      x: Math.random() * cv.offsetWidth,
-      y: Math.random() * cv.offsetHeight * 0.75,
-      r: Math.random() * 1.2 + 0.2,
-      p: Math.random() * Math.PI * 2,
-      s: Math.random() * 0.02 + 0.005,
-    }));
-  };
-  const draw = () => {
-    cx.clearRect(0, 0, cv.offsetWidth, cv.offsetHeight);
-    for (const st of stars) {
-      st.p += st.s;
-      cx.globalAlpha = 0.35 + Math.sin(st.p) * 0.35;
-      cx.fillStyle = st.r > 1 ? "#f3d9a0" : "#ffffff";
-      cx.beginPath();
-      cx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-      cx.fill();
-    }
-    if (!reduceMotion && !document.hidden) requestAnimationFrame(draw);
-  };
-  size();
-  draw();
-  addEventListener("resize", () => { size(); if (reduceMotion) draw(); });
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && !reduceMotion) draw(); });
-}
-
-/* ---------- marquee + stats ---------- */
-function renderMarquee(): void {
-  const items = ["Multimedia Production", "Film Direction", "Documentary Filmmaking", "Scriptwriting", "Creative Storytelling", "Digital Content", "Camera & Lighting", "Public Relations"];
-  const row = items.map((t) => `<span>${esc(t)}</span><i></i>`).join("");
-  $("#marquee").innerHTML = row + row;
-}
-
+/* ---------- stats ---------- */
 function renderStats(): void {
   const stats = [
     { n: PROJECTS.length, suffix: "+", label: "Projects produced" },
@@ -472,7 +358,6 @@ function bindEvents(): void {
 
 /* ---------- boot ---------- */
 renderHero();
-renderMarquee();
 renderStats();
 renderFilters();
 renderGrid();
@@ -483,17 +368,6 @@ renderChannels();
 bindForm();
 bindNav();
 bindEvents();
-starfield();
 $("#yr").textContent = String(new Date().getFullYear());
 
-let booted = false;
-const hideLoader = () => {
-  if (booted) return;
-  booted = true;
-  document.body.classList.add("ready");
-  setTimeout(() => document.getElementById("loader")?.remove(), 700);
-  bindReveal();
-};
-if (document.readyState === "complete") setTimeout(hideLoader, 300);
-else addEventListener("load", () => setTimeout(hideLoader, 300), { once: true });
-setTimeout(hideLoader, 2500);
+bindReveal();

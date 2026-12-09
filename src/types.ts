@@ -49,11 +49,9 @@ export interface Photo {
 
 export interface Site {
   name: string;
-  nameArabic: string;
   roles: string[];
   tagline: string;
   intro: string;
-  availability: string;
   email: string;
   phone: string;
   whatsapp: string;
